@@ -15,7 +15,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export function getWsUrl(matchId = "demo", since = 0) {
+export function getWsUrl(matchId = "community", since = 0) {
   const configured = import.meta.env.VITE_WS_URL;
   if (configured) {
     const clean = configured.replace(/\/$/, "");

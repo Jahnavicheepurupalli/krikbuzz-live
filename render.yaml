@@ -16,9 +16,11 @@ services:
       - key: DATABASE_URL
         value: sqlite:////var/data/krikbuzz.db
       - key: SIMULATOR_ENABLED
-        value: "true"
+        value: "false"
       - key: SIMULATOR_INTERVAL_SECONDS
         value: "3"
+      - key: AI_COMMENTARY_ENABLED
+        value: "false"
       - key: SECRET_KEY
         generateValue: true
       - key: JWT_SECRET_KEY
@@ -27,5 +29,23 @@ services:
         sync: false
       - key: GROQ_MODEL
         value: openai/gpt-oss-20b
+      - key: GROQ_TIMEOUT_SECONDS
+        value: "10"
+      - key: CRICKET_PROVIDER
+        value: cricapi
+      - key: CRICKET_API_KEY
+        sync: false
+      - key: CRICKET_API_BASE_URL
+        value: https://api.cricapi.com/v1
+      - key: CRICKET_CACHE_TTL_SECONDS
+        value: "300"
+      - key: CRICKET_MAX_PAGES
+        value: "3"
       - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_NAME
+        value: Admin
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
         sync: false
