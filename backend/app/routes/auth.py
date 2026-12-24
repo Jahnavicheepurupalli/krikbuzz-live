@@ -25,7 +25,8 @@ def signup():
 
     user, err = register_user(name, email, password, role="fan")
     if err:
-        return error_response(err, 409)
+        status_code = 503 if "temporarily busy" in err.lower() else 409
+        return error_response(err, status_code)
 
     token = create_user_token(user)
     return success_response({"token": token, "user": user.to_dict()}, 201)

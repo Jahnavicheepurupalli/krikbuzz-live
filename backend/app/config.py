@@ -12,6 +12,7 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "sqlite:///krikbuzz.db")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
         "connect_args": {"check_same_thread": False, "timeout": 30},
     }
 

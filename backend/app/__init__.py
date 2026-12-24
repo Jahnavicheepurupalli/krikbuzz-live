@@ -74,6 +74,10 @@ def create_app(config_class=Config):
             from app.services.simulator_service import start_simulator
             start_simulator(app)
 
+    @app.teardown_appcontext
+    def _shutdown_session(exception=None):
+        db.session.remove()
+
     @app.errorhandler(404)
     def _not_found(err):
         return error_response("Resource not found.", 404)

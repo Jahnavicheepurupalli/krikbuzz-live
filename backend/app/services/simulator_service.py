@@ -10,6 +10,7 @@ from app.services.commentary_service import generate_commentary_async
 from app.services.prediction_service import score_completed_over
 from app.services.scoring_service import calculate_run_rate, format_overs
 from app.services.websocket_service import ws_manager
+from app.utils.db_utils import commit_with_retry
 
 logger = logging.getLogger(__name__)
 
@@ -131,7 +132,7 @@ def generate_next_ball(app, match_id: str = "demo"):
             match.legal_balls = (match.legal_balls or 0) + 1
         match.current_over = format_overs(match.legal_balls)
         match.current_run_rate = calculate_run_rate(match.total_runs, match.legal_balls)
-        db.session.commit()
+        commit_with_retry(db.session)
 
         # Score predictions if this legal delivery completed an over
         if legal_delivery and (match.legal_balls % 6 == 0):

@@ -4,6 +4,7 @@ from app.extensions import db
 from app.models.ball import Ball
 from app.models.match import Match
 from app.models.prediction import Prediction
+from app.utils.db_utils import commit_with_retry
 from app.utils.validators import VALID_BUCKETS
 
 logger = logging.getLogger(__name__)
@@ -105,5 +106,5 @@ def score_completed_over(match_id: str, innings: int, over_number: int) -> int:
         pred.points = calculate_points(pred.bucket, actual_bucket)
         pred.status = "scored"
 
-    db.session.commit()
+    commit_with_retry(db.session)
     return len(pending)

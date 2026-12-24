@@ -49,6 +49,9 @@ def register_websocket_handlers():
             # Atomically switch to live mode and flush buffered balls > last_replayed_seq
             ws_manager.finish_replay(conn, last_replayed_seq)
 
+            # Release SQLite connection/transaction before blocking on ws.receive()
+            db.session.remove()
+
             # Keep connection alive until client disconnects
             while True:
                 data = ws.receive()
@@ -57,4 +60,5 @@ def register_websocket_handlers():
         except Exception as exc:
             logger.debug("WebSocket disconnected for match %s: %s", match_id, type(exc).__name__)
         finally:
+            db.session.remove()
             ws_manager.unregister(conn)

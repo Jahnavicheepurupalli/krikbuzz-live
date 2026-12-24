@@ -8,6 +8,7 @@ from app.models.chat import ChatMessage
 from app.models.match import Match
 from app.services.moderation_service import moderate_message
 from app.services.websocket_service import ws_manager
+from app.utils.db_utils import commit_with_retry
 from app.utils.responses import error_response, success_response
 from app.utils.validators import validate_chat_text, validate_match_id
 
@@ -90,7 +91,7 @@ def post_chat_message(match_id):
         moderation_status="approved",
     )
     db.session.add(msg)
-    db.session.commit()
+    commit_with_retry(db.session)
 
     payload = msg.to_dict()
     ws_manager.broadcast(match_id, {"type": "chat", "message": payload})

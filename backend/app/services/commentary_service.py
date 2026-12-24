@@ -81,11 +81,16 @@ def generate_commentary_async(app, ball_id: int, match_id: str, seq: int, ball_d
 
     commentary = generate_commentary_text(ball_data, api_key, model, timeout)
     with app.app_context():
-        ball = db.session.get(Ball, ball_id)
-        if not ball:
-            return
-        ball.ai_commentary = commentary
-        db.session.commit()
+        from app.utils.db_utils import commit_with_retry
+
+        try:
+            ball = db.session.get(Ball, ball_id)
+            if not ball:
+                return
+            ball.ai_commentary = commentary
+            commit_with_retry(db.session)
+        finally:
+            db.session.remove()
 
     ws_manager.broadcast(
         match_id,
